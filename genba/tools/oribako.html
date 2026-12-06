@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>折箱の容量と詰め合わせ個数の計算ツール｜現場計算帖</title>
+<meta name="description" content="折箱の内寸（縦・横・高さ）から容量(mL)を計算し、品物の寸法から1段・全段に入る個数の目安を出します。向きの入れ替えも自動で比較。無料。">
+<link rel="canonical" href="https://okane-carte.jp/genba/tools/oribako.html">
+<link rel="stylesheet" href="/genba/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"現場計算帖","item":"https://okane-carte.jp/genba/"},{"@type":"ListItem","position":2,"name":"折箱の容量と詰め合わせ個数","item":"https://okane-carte.jp/genba/tools/oribako.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"折箱の容量はどう計算しますか。","acceptedAnswer":{"@type":"Answer","text":"内寸の縦×横×高さ（mm）を1,000で割ると容量（mL）になります。外寸ではなく内寸で計算します。"}},
+{"@type":"Question","name":"詰め合わせ個数はどう求めますか。","acceptedAnswer":{"@type":"Answer","text":"縦と横それぞれについて、（内寸＋すき間）を（品物の寸法＋すき間）で割って切り捨て、掛け合わせた数が1段の個数です。高さ方向の段数を掛けると全段の個数になります。"}}]}</script>
+</head>
+<body>
+<header class="site"><a class="brand" href="/genba/">現場計算帖</a><nav><a href="/genba/tools/genka.html">原価率</a><a href="/genba/tools/bep.html">損益分岐点</a><a href="/genba/tools/oribako.html">折箱</a><a href="/genba/tools/takuhai.html">宅配サイズ</a></nav></header>
+<main>
+<div class="breadcrumb"><a href="/genba/">現場計算帖</a> ／ 折箱の容量と個数</div>
+<h1>折箱の容量と詰め合わせ個数</h1>
+<p class="lead">折箱の内寸から容量を出し、品物の寸法から入る個数の目安を出します。品物を横向き・縦向きに置いた2通りを比べて、多いほうを表示します。</p>
+<div class="panel">
+<h2 style="margin-top:0">折箱の内寸（mm）</h2>
+<div class="grid3">
+<div><label for="L">縦</label><input id="L" inputmode="decimal" value="180"></div>
+<div><label for="W">横</label><input id="W" inputmode="decimal" value="120"></div>
+<div><label for="H">高さ</label><input id="H" inputmode="decimal" value="40"></div>
+</div>
+<h2>品物の寸法（mm）</h2>
+<div class="grid3">
+<div><label for="a">縦</label><input id="a" inputmode="decimal" value="40"></div>
+<div><label for="b">横</label><input id="b" inputmode="decimal" value="30"></div>
+<div><label for="h">高さ</label><input id="h" inputmode="decimal" value="25"></div>
+</div>
+<div class="grid2"><div><label for="gap">品物どうしのすき間（mm）</label><input id="gap" inputmode="decimal" value="3"></div><div></div></div>
+<div class="result"><div class="k">折箱の容量</div><div class="v" id="o1">-</div>
+<div class="k" style="margin-top:8px">1段に入る個数（向きの良いほう）</div><div class="v" id="o2">-</div>
+<div class="k" style="margin-top:8px">積める段数</div><div class="v" id="o3">-</div>
+<div class="k" style="margin-top:8px">全段の合計個数</div><div class="v" id="o4">-</div>
+<div class="k" style="margin-top:8px">箱の体積に対する品物の占有率</div><div class="v" id="o5">-</div></div>
+</div>
+<h2>計算式</h2>
+<p>容量(mL)＝縦×横×高さ÷1,000。1段の個数＝⌊(縦＋すき間)÷(品物の縦＋すき間)⌋×⌊(横＋すき間)÷(品物の横＋すき間)⌋（箱の縁にはすき間を取らない前提）（向きを90度回した場合も計算し、多いほうを採用）。段数＝⌊高さ÷品物の高さ⌋。</p>
+<p class="note">四角い品物を格子状に並べた場合の目安です。丸い品物、仕切り板、掛け紙の厚み、盛り付けの高さは考慮していません。最終的には実物で詰めて確認してください。</p>
+<h2>よくある質問</h2>
+<details><summary>折箱の容量はどう計算しますか。</summary><p>内寸の縦×横×高さ（mm）を1,000で割ると容量（mL）になります。外寸ではなく内寸で計算します。</p></details>
+<details><summary>詰め合わせ個数はどう求めますか。</summary><p>縦と横それぞれについて、（内寸＋すき間）を（品物の寸法＋すき間）で割って切り捨て、掛け合わせた数が1段の個数です。高さ方向の段数を掛けると全段の個数になります。</p></details>
+<p style="margin-top:40px"><a href="/genba/">ほかの計算ツールを見る →</a></p>
+</main>
+<footer>© リブメーカーズ株式会社（LIVmakers Co., Ltd.）　<a href="/genba/about.html">運営者情報</a>｜<a href="/genba/contact.html">お問い合わせ</a>｜<a href="/genba/privacy.html">プライバシーポリシー</a><br>入力値は端末内だけで計算され、送信されません。</footer>
+<script src="/genba/assets/app.js"></script>
+<script>
+function fit(box,item,gap){return Math.floor((box+gap)/(item+gap));}
+function calc(){var L=$n('L'),W=$n('W'),H=$n('H'),a=$n('a'),b=$n('b'),h=$n('h'),g=$n('gap');var ids=['o1','o2','o3','o4','o5'];
+ var bad=[L,W,H].some(function(x){return !(x>0)});
+ if(bad){ids.forEach(function(i){document.getElementById(i).textContent='-'});return;}
+ var vol=L*W*H;document.getElementById('o1').textContent=(Math.round(vol/1000)).toLocaleString('ja-JP')+' mL';
+ if(!(a>0&&b>0&&h>0)||!(g>=0)){ids.slice(1).forEach(function(i){document.getElementById(i).textContent='-'});return;}
+ var n1=fit(L,a,g)*fit(W,b,g),n2=fit(L,b,g)*fit(W,a,g),n=Math.max(n1,n2),layers=Math.floor(H/h);
+ document.getElementById('o2').textContent=n+' 個';
+ document.getElementById('o3').textContent=layers+' 段';
+ document.getElementById('o4').textContent=(n*layers)+' 個';
+ document.getElementById('o5').textContent=pct(n*layers*a*b*h/vol*100);}
+['L','W','H','a','b','h','gap'].forEach(function(i){document.getElementById(i).addEventListener('input',calc)});calc();
+</script>
+</body>
+</html>

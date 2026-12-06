@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>容積重量の計算ツール（体積重量・請求重量）｜現場計算帖</title>
+<meta name="description" content="箱の縦・横・高さから容積重量を計算し、実際の重さと比べて請求重量を出します。割る数は運送会社に合わせて変更できます。無料。">
+<link rel="canonical" href="https://okane-carte.jp/genba/tools/yoseki.html">
+<link rel="stylesheet" href="/genba/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "現場計算帖", "item": "https://okane-carte.jp/genba/"}, {"@type": "ListItem", "position": 2, "name": "容積重量の計算", "item": "https://okane-carte.jp/genba/tools/yoseki.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "容積重量とは何ですか。", "acceptedAnswer": {"@type": "Answer", "text": "箱の大きさを重さに換算した値です。縦×横×高さ（cm）を、運送会社が定める数で割って求めます。"}}, {"@type": "Question", "name": "請求重量はどう決まりますか。", "acceptedAnswer": {"@type": "Answer", "text": "容積重量と実際の重さを比べて、大きいほうが運賃計算に使われるのが一般的です。契約先の約款で確認してください。"}}]}</script>
+</head>
+<body>
+<header class="site"><a class="brand" href="/genba/">現場計算帖</a><nav><a href="/genba/tools/genka.html">原価率</a><a href="/genba/tools/bep.html">損益分岐点</a><a href="/genba/tools/oribako.html">折箱</a><a href="/genba/tools/takuhai.html">宅配サイズ</a></nav></header>
+<main>
+<div class="breadcrumb"><a href="/genba/">現場計算帖</a> ／ 容積重量の計算</div>
+
+<h1>容積重量の計算</h1>
+<p class="lead">軽くて大きい荷物は、重さではなく「かさ」で運賃が決まることがあります。箱の寸法から容積重量を出し、実際の重さと比べて、大きいほうを請求重量として表示します。</p>
+<div class="panel">
+<div class="grid3">
+<div><label for="a">縦（cm）</label><input id="a" inputmode="decimal" value="50"></div>
+<div><label for="b">横（cm）</label><input id="b" inputmode="decimal" value="40"></div>
+<div><label for="c">高さ（cm）</label><input id="c" inputmode="decimal" value="30"></div>
+</div>
+<div class="grid2">
+<div><label for="w">実際の重さ（kg）</label><input id="w" inputmode="decimal" value="6"></div>
+<div><label for="d">割る数（例：5000）</label><input id="d" inputmode="decimal" value="5000"></div>
+</div>
+<div class="result"><div class="k">容積重量</div><div class="v" id="o1">-</div>
+<div class="k" style="margin-top:8px">請求重量（大きいほう）</div><div class="v" id="o2">-</div>
+<div class="k" style="margin-top:8px">どちらで決まったか</div><div class="v" id="o3">-</div></div>
+</div>
+<h2>計算式</h2>
+<p>容積重量(kg)＝縦(cm)×横(cm)×高さ(cm)÷割る数。請求重量＝容積重量と実際の重さの大きいほう。</p>
+<p class="note">割る数は運送会社・サービスごとに異なります。「5000」は例です。契約している運送会社の約款や料金表で確認した値に変更してください。切り上げ単位も会社ごとに違うため、ここでは切り上げていません。</p>
+
+<h2>よくある質問</h2><details><summary>容積重量とは何ですか。</summary><p>箱の大きさを重さに換算した値です。縦×横×高さ（cm）を、運送会社が定める数で割って求めます。</p></details><details><summary>請求重量はどう決まりますか。</summary><p>容積重量と実際の重さを比べて、大きいほうが運賃計算に使われるのが一般的です。契約先の約款で確認してください。</p></details>
+</main>
+<footer>© リブメーカーズ株式会社（LIVmakers Co., Ltd.）　<a href="/genba/about.html">運営者情報</a>｜<a href="/genba/contact.html">お問い合わせ</a>｜<a href="/genba/privacy.html">プライバシーポリシー</a><br>入力値は端末内だけで計算され、送信されません。</footer>
+<script src="/genba/assets/app.js"></script>
+<script>
+function set(id,t){document.getElementById(id).textContent=t}
+function calc(){var a=$n('a'),b=$n('b'),c=$n('c'),w=$n('w'),d=$n('d');
+ if(!(a>0&&b>0&&c>0&&w>0&&d>0)){['o1','o2','o3'].forEach(function(i){set(i,'-')});return;}
+ var v=a*b*c/d,r=Math.max(v,w);var f=function(x){return (Math.round(x*100)/100).toLocaleString('ja-JP')+' kg'};
+ set('o1',f(v));set('o2',f(r));set('o3',v>w?'容積重量で決まる':(v<w?'実際の重さで決まる':'同じ'));}
+['a','b','c','w','d'].forEach(function(i){document.getElementById(i).addEventListener('input',calc)});calc();
+</script>
+</body>
+</html>
