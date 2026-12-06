@@ -37,4 +37,3 @@ User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://okane-carte.jp/sitemap.xml
-Sitemap: https://okane-carte.jp/genba/sitemap.xml
