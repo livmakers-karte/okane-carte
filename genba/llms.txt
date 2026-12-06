@@ -1,0 +1,15 @@
+# 現場計算帖
+
+> 食品・小売・包装の現場で使う無料の計算ツール集。登録不要で、入力値は端末内だけで計算され送信されない。
+
+## ツール
+- [原価率と売価の計算](https://okane-carte.jp/genba/tools/genka.html): 原価と目標原価率から税抜・税込売価と粗利を出す。売価から原価率の逆算もできる。
+- [損益分岐点の計算](https://okane-carte.jp/genba/tools/bep.html): 固定費と変動費率から損益分岐点売上高と、目標利益に必要な売上高を出す。
+- [折箱の容量と詰め合わせ個数](https://okane-carte.jp/genba/tools/oribako.html): 内寸から容量(mL)を出し、品物寸法から1段・全段の個数の目安を出す。
+
+- [宅急便のサイズ判定](https://okane-carte.jp/genba/tools/takuhai.html): 3辺合計と重さから、ヤマト運輸の宅急便のサイズ区分を判定する。
+- [容積重量の計算](https://okane-carte.jp/genba/tools/yoseki.html): 箱の寸法から容積重量を出し、実重量と比べて請求重量を出す。
+- [パレット積載数の計算](https://okane-carte.jp/genba/tools/pallet.html): パレットと箱の寸法から、1段の箱数・段数・合計を出す。
+
+## 運営者
+リブメーカーズ株式会社。お問い合わせは https://okane-carte.jp/genba/contact.html
